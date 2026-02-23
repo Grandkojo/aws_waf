@@ -7,10 +7,10 @@ The goal of this lab is to evaluate a traditional two-tier on-premises web appli
 
 ## Deliverables
 1.  **[aws_waf_caf_assessment.md](aws_waf_caf_assessment.md)**: The core report containing:
-    -   **Task 1**: Review of the existing architecture and risk identification.
-    -   **Task 2**: WAF assessment table with observations, improvements, and recommendations.
-    -   **Task 3**: CAF readiness summary across six perspectives (Business, People, Governance, Platform, Security, Operations).
-    -   **Task 4**: Description and Mermaid diagram of the improved AWS architecture.
+    -   **Review the Existing Architecture**: Review of the existing architecture and risk identification.
+    -   **Evaluate the Workload Using the AWS Well-Architected Framework**: WAF assessment table with observations, improvements, and recommendations.
+    -   **Apply the AWS Cloud Adoption Framework (CAF)**: CAF readiness summary across six perspectives (Business, People, Governance, Platform, Security, Operations).
+    -   **Design an Improved Architecture**: Description and diagrams of the improved AWS architecture.
     -   **Reflection**: A brief summary of learning outcomes.
 
 ## Approach
@@ -20,4 +20,4 @@ The goal of this lab is to evaluate a traditional two-tier on-premises web appli
 -   **Step 4: Design**: A Multi-AZ, load-balanced architecture was designed to satisfy all WAF pillars, visualized using Mermaid.
 
 ## How to View
-The architecture diagram is embedded within the `aws_waf_caf_assessment.md` file using Mermaid syntax. It can be viewed directly on GitHub or any markdown viewer that supports Mermaid.
+The architecture diagrams are available within the `aws_waf_caf_assessment.md` file. This includes a static image located in the `imgs/` directory and a dynamic Mermaid diagram that can be viewed directly on GitHub or any markdown viewer that supports Mermaid.

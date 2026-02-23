@@ -1,6 +1,6 @@
 # AWS WAF & CAF Assessment Report
 
-## Task 1 – Review the Existing Architecture
+## Review the Existing Architecture
 
 ### Baseline Workload Components
 The current on-premises architecture consists of a legacy two-tier stack:
@@ -19,7 +19,7 @@ The current on-premises architecture consists of a legacy two-tier stack:
 
 ---
 
-## Task 2 – Evaluate the Workload Using the AWS Well-Architected Framework
+## Evaluate the Workload Using the AWS Well-Architected Framework
 
 | Pillar | Observation (Strength) | Improvement Area | Recommendation | Supporting AWS Service |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,7 +31,7 @@ The current on-premises architecture consists of a legacy two-tier stack:
 
 ---
 
-## Task 3 – Apply the AWS Cloud Adoption Framework (CAF)
+## Apply the AWS Cloud Adoption Framework (CAF)
 
 ### Business Perspective
 The Business Perspective ensures that IT investments are directly aligned with organizational goals and financial outcomes. For our two-tier application, moving to AWS isn't just a technical shift but a strategic opportunity. By migrating, we can transform fixed CapEx into variable OpEx, allowing the business to pay only for the resources used. This perspective involves key actions like defining a business case that highlights improved time-to-market for new features and better ROI through cost-optimized services like RDS and Auto Scaling. We must also identify business-critical KPIs, such as system availability and user transaction success rates, to measure the migration's success. Engaging stakeholders from finance and product management is essential to ensure the cloud strategy supports broader business agility. This ensures that the migration delivers tangible value, such as the ability to scale globally in minutes rather than months, directly impacting the company's competitive advantage in the digital marketplace.
@@ -53,7 +53,7 @@ The Operations Perspective ensures that the cloud environment is managed efficie
 
 ---
 
-## Task 4 – Design an Improved Architecture
+## Design an Improved Architecture
 
 ### Revised AWS Architecture Description
 The improved architecture migrates the two-tier application to a highly available, secure, and scalable AWS environment. 
@@ -65,52 +65,9 @@ The improved architecture migrates the two-tier application to a highly availabl
 5.  **Security:** Security Groups act as virtual firewalls at each tier, restricting traffic only to necessary ports (e.g., ALB only accepts port 80/443, EC2 only accepts traffic from ALB).
 6.  **Persistence & Backup:** S3 is used for long-term storage of logs and database backups via automated RDS snapshots.
 
-### Architecture Diagram (Mermaid)
+### Architecture Diagram
 
-```mermaid
-graph TD
-    User([User]) -->|HTTPS| ALB[Application Load Balancer]
-    
-    subgraph VPC ["AWS VPC (Multi-AZ)"]
-        subgraph AZ1 ["Availability Zone A"]
-            subgraph PublicSubnetA ["Public Subnet"]
-                ALB
-            end
-            subgraph PrivateAppSubnetA ["Private App Subnet"]
-                ASG_EC2_A[EC2 Web Server]
-            end
-            subgraph PrivateDBSubnetA ["Private DB Subnet"]
-                RDS_Primary[(RDS - Primary)]
-            end
-        end
-        
-        subgraph AZ2 ["Availability Zone B"]
-            subgraph PublicSubnetB ["Public Subnet"]
-                ALB
-            end
-            subgraph PrivateAppSubnetB ["Private App Subnet"]
-                ASG_EC2_B[EC2 Web Server]
-            end
-            subgraph PrivateDBSubnetB ["Private DB Subnet"]
-                RDS_Standby[(RDS - Standby)]
-            end
-        end
-    end
-
-    ASG_EC2_A --> RDS_Primary
-    ASG_EC2_B --> RDS_Primary
-    RDS_Primary -.->|Sync Replication| RDS_Standby
-
-    subgraph Monitoring ["Management & Governance"]
-        CW[CloudWatch]
-        IAM[IAM Roles]
-        S3[(Amazon S3 - Backups)]
-    end
-
-    ASG_EC2_A -.-> CW
-    ASG_EC2_B -.-> CW
-    RDS_Primary -.-> S3
-```
+![AWS Improved Architecture](imgs/AWS%20VPC%20Multi-AZ-2026-02-23-105855.png)
 
 ### Alignment with WAF Pillars
 -   **Operational Excellence:** Automated deployments via ASG and centralized monitoring with CloudWatch.
